@@ -43,6 +43,11 @@ F = np.array([[10], [-11], [-12]])    # Fx, Fy, Fz at node 2
 d = np.linalg.solve(K_red, F)
 print("Displacements of node 2 (u, v, w):\n", d)
 
+G = np.transpose(F)
+strain_energy = 0.5*(G @ d)
+print("Displacements of node 2 (u, v, w):\n", d)
+print("Strain energy of the 3d truss \n", strain_energy)
+
 fig = plt.figure()
 ax = fig.add_subplot(projection="3d")
 
